@@ -2,7 +2,6 @@ import base64
 import html
 import json
 import os
-import os
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -18,20 +17,20 @@ PAGE = r"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8f6">
+  <meta name="theme-color" content="#fff7f7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --ink: #49363a;
-      --muted: #8e7779;
-      --rose: #b96c7b;
-      --rose-dark: #985363;
-      --blush: #f7e5e3;
-      --cream: #fffaf6;
-      --gold: #c7a17b;
+      --ink: #43272d;
+      --muted: #785158;
+      --rose: #d6405f;
+      --rose-dark: #a91f43;
+      --blush: #ecc0c7;
+      --cream: #fff4f5;
+      --gold: #b77a82;
       --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", Arial, sans-serif;
     }
@@ -41,8 +40,8 @@ PAGE = r"""<!doctype html>
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 2% 12%, rgba(245, 220, 220, .46), transparent 28rem),
-        radial-gradient(ellipse at 96% 44%, rgba(243, 229, 210, .4), transparent 30rem),
+        radial-gradient(ellipse at 2% 12%, rgba(230, 120, 140, .34), transparent 28rem),
+        radial-gradient(ellipse at 96% 44%, rgba(239, 145, 158, .30), transparent 30rem),
         var(--cream);
       font: 16px/1.65 var(--sans);
     }
@@ -75,7 +74,7 @@ PAGE = r"""<!doctype html>
     .primary-button, .surprise-button {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       border: 0; border-radius: 999px; padding: 14px 23px; color: white;
-      background: linear-gradient(120deg, #c17a86, #a96171);
+      background: linear-gradient(120deg, #db526d, #a91f43);
       box-shadow: 0 9px 22px rgba(169, 97, 113, .2);
       cursor: pointer; font-size: 13px; font-weight: 600;
       transition: transform .2s, box-shadow .2s;
@@ -88,7 +87,7 @@ PAGE = r"""<!doctype html>
       display: grid; place-items: center; isolation: isolate;
       background:
         radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.62), transparent 35%),
-        linear-gradient(145deg, #f3d9d5, #eacac5 45%, #e8d8c6);
+        linear-gradient(145deg, #efaabd, #cf6d82 45%, #df9da8);
       box-shadow: 0 28px 65px rgba(116, 71, 72, .12);
     }
     .hero-art::before, .hero-art::after {
@@ -118,7 +117,7 @@ PAGE = r"""<!doctype html>
     .countdown-panel::before { content: "♡"; position: absolute; top: -50px; right: 24px; color: rgba(190, 125, 131, .09); font: 180px var(--serif); }
     .countdown-panel h3 { position: relative; margin-bottom: 22px; color: var(--rose-dark); font-size: 19px; }
     .timer { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 650px; margin: auto; }
-    .time-unit { padding: 15px 8px 11px; border-radius: 14px; background: #fff7f5; }
+    .time-unit { padding: 15px 8px 11px; border-radius: 14px; background: #fff1f2; }
     .time-value { display: block; color: var(--rose-dark); font: 600 clamp(26px, 4vw, 38px)/1.1 var(--serif); font-variant-numeric: tabular-nums; }
     .time-label { display: block; margin-top: 6px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
     .elapsed { margin: 21px 0 0; color: var(--muted); font-size: 12px; }
@@ -141,14 +140,14 @@ PAGE = r"""<!doctype html>
     .letter-copy { min-height: 170px; color: #705d5b; white-space: pre-wrap; }
     .signature { margin: 24px 0 0; color: var(--rose-dark); font: italic 22px var(--serif); }
     .music-card { max-width: 680px; margin: auto; padding: 27px; border: 1px solid rgba(191,145,137,.2); border-radius: 19px; background: rgba(255,255,255,.72); text-align: center; }
-    .music-icon { display: grid; place-items: center; width: 55px; height: 55px; margin: 0 auto 13px; border-radius: 50%; color: var(--rose-dark); background: #f8e6e3; font-size: 22px; }
+    .music-icon { display: grid; place-items: center; width: 55px; height: 55px; margin: 0 auto 13px; border-radius: 50%; color: var(--rose-dark); background: #f4dade; font-size: 22px; }
     .music-card h3 { margin-bottom: 5px; font-size: 22px; }
     .music-card p { margin-bottom: 16px; color: var(--muted); font-size: 13px; }
     .music-card audio { display: block; width: 100%; max-width: 470px; margin: 12px auto; }
     .music-play { padding: 9px 18px; border: 1px solid rgba(185,108,123,.35); border-radius: 99px; color: var(--rose-dark); background: white; cursor: pointer; font-size: 12px; font-weight: 600; }
     .music-play:disabled { opacity: .5; cursor: not-allowed; }
     .audio-status { min-height: 20px; margin: 8px 0 0 !important; color: var(--rose-dark) !important; }
-    .surprise-card { position: relative; overflow: hidden; max-width: 790px; margin: auto; padding: 48px 26px; border-radius: 24px; background: linear-gradient(135deg, #f6e5e1, #f7eee3); text-align: center; }
+    .surprise-card { position: relative; overflow: hidden; max-width: 790px; margin: auto; padding: 48px 26px; border-radius: 24px; background: linear-gradient(135deg, #efbbc5, #f6d4d8); text-align: center; }
     .surprise-card h2 { margin: 8px 0 12px; font-size: clamp(30px, 4vw, 42px); }
     .surprise-card > p { max-width: 475px; margin: 0 auto 22px; color: var(--muted); font-size: 14px; }
     .surprise-message { max-width: 560px; margin: 24px auto 0; padding: 22px; border: 1px solid rgba(193,122,134,.22); border-radius: 16px; color: var(--rose-dark); background: rgba(255,255,255,.68); font: 500 20px/1.55 var(--serif); animation: reveal .6s ease both; }
@@ -163,7 +162,7 @@ PAGE = r"""<!doctype html>
     .lightbox-caption { position: absolute; bottom: 18px; max-width: 90%; color: white; font: 15px var(--serif); text-align: center; }
     .welcome {
       position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; overflow: hidden;
-      padding: 24px; background: radial-gradient(ellipse at 50% 40%, #fffaf7 0%, #f8e6e4 54%, #f2d9d6 100%);
+      padding: 24px; background: radial-gradient(ellipse at 50% 40%, #fffafa 0%, #f6dde0 54%, #ecc6cc 100%);
       transition: opacity .8s ease, transform .8s ease, visibility .8s;
     }
     .welcome.is-leaving { opacity: 0; visibility: hidden; transform: scale(1.035); }
@@ -305,7 +304,7 @@ Happy anniversary, my love. Here is to us, today and always.</p>
         <h2 id="surpriseTitle">A little surprise</h2>
         <p>There is something I want you to know, today and every day.</p>
         <button class="surprise-button" id="surpriseButton" type="button">Open Your Surprise <span aria-hidden="true">♡</span></button>
-        <div class="surprise-message" id="surpriseMessage" hidden>You are my favorite hello, my safest place, and the love I will keep choosing. Happy anniversary, Precious. I love you—forever and always. <span aria-hidden="true">♥</span></div>
+        <div class="surprise-message" id="surpriseMessage" hidden>You are my favorite hello, my safest place, and the love I will keep choosing. Happy anniversary, Babii. I love you—forever and always. <span aria-hidden="true">♥</span></div>
       </div>
     </section>
     <footer class="footer">
@@ -384,7 +383,7 @@ Happy anniversary, my love. Here is to us, today and always.</p>
       heroImage.onload = function () { heroArt.classList.add("has-photo"); };
       heroArt.appendChild(heroImage);
       APP_DATA.photos.forEach(function (photo, index) {
-        const caption = photo.caption || ("A moment to treasure · " + (index + 1));
+        const caption = photo.caption || ("A moment to treasure " + (index + 1));
         const card = document.createElement("button");
         card.className = "memory-card";
         card.type = "button";
@@ -577,6 +576,42 @@ def load_audio(upload) -> str | None:
     return f"data:audio/mpeg;base64,{base64.b64encode(data).decode('ascii')}"
 
 
+def load_local_photos(directory: str) -> list[dict[str, str]]:
+    photos = []
+    total_bytes = 0
+
+    if not os.path.isdir(directory):
+        return photos
+
+    def photo_sort_key(filename: str) -> tuple[int, object]:
+        stem, _ = os.path.splitext(filename)
+        return (0, int(stem)) if stem.isdigit() else (1, filename.lower())
+
+    for filename in sorted(os.listdir(directory), key=photo_sort_key):
+        path = os.path.join(directory, filename)
+        if not os.path.isfile(path):
+            continue
+        with open(path, "rb") as photo_file:
+            data = photo_file.read()
+        mime = image_mime(data)
+        if mime is None:
+            continue
+        if len(data) > MAX_PHOTO_BYTES:
+            continue
+        total_bytes += len(data)
+        if total_bytes > MAX_TOTAL_PHOTO_BYTES:
+            break
+        photos.append(
+            {
+                "src": f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}",
+                "name": filename,
+            }
+        )
+        if len(photos) == MAX_PHOTOS:
+            break
+    return photos
+
+
 def main() -> None:
     st.set_page_config(
         page_title="Happy Anniversary, Precious & Juhn",
@@ -587,13 +622,13 @@ def main() -> None:
     st.markdown(
         """
         <style>
-          [data-testid="stAppViewContainer"] { background: #fffaf6; }
+          [data-testid="stAppViewContainer"] { background: #fff4f5; }
           [data-testid="stMainBlockContainer"] { max-width: 1240px; padding-top: 1.5rem; }
           #MainMenu, footer, header { visibility: hidden; }
-          [data-testid="stExpander"] { border-color: #ead9d5; border-radius: 12px; }
+          [data-testid="stExpander"] { border-color: #e8adb7; border-radius: 12px; }
           [data-testid="stFileUploader"] { background: rgba(255,255,255,.65); border-radius: 10px; }
           [data-testid="stFileUploaderDropzone"] svg { display: none; }
-          .stCaption { color: #8e7779; }
+          .stCaption { color: #785158; }
         </style>
         """,
         unsafe_allow_html=True,
@@ -601,14 +636,7 @@ def main() -> None:
     st.title("A little love, made timeless")
     st.caption("A celebration for Precious Jhulies & Juhn Michael · December 13, 2022")
 
-    photos = []
-    for index, photo in enumerate(photos):
-        photo["caption"] = st.text_input(
-            f"Caption for {photo['name']}",
-            max_chars=120,
-            key=f"photo_caption_{index}",
-            placeholder="A moment to treasure",
-        )
+    photos = load_local_photos("assets/photos")
     audio_src = None
     audio_path = "assets/music/until-i-found-you.mp3"
     if os.path.isfile(audio_path):
